@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#fff4d2" />
+  <title>奇迹珍珍今天穿什么</title>
+  <link rel="stylesheet" href="main.css?v=20261202-23" />
+  <link rel="stylesheet" href="ui-adjustments.css?v=20261202-25" />
+</head>
+<body class="cover-active">
+  <audio id="bgm" autoplay loop preload="auto" playsinline><source src="音乐/背景音乐.mp3" type="audio/mpeg" /></audio>
+  <audio id="sfx-yay" preload="auto" src="音乐/耶.mp3"></audio>
+  <audio id="sfx-handsome" preload="auto" src="音乐/很帅.mp3"></audio>
+  <audio id="sfx-pretty" preload="auto" src="音乐/很漂亮.mp3"></audio>
+  <audio id="sfx-ta-da" preload="auto" src="音乐/酱酱.mp3"></audio>
+  <audio id="sfx-hum" preload="auto" src="音乐/嗯.mp3"></audio>
+  <section id="cover-screen" class="cover-screen" aria-label="奇迹珍珍游戏封面">
+    <div class="cover-artboard">
+      <img class="cover-background" src="封面/封面图.png?v=20261202-1" alt="" />
+      <img class="cover-bubble" src="封面/气泡.png?v=20261202-1" alt="今天穿什么呢" />
+      <button id="start-game" class="cover-start" type="button" aria-label="开始游戏">
+        <img src="封面/开始按钮.png?v=20261202-1" alt="开始" />
+      </button>
+    </div>
+    <div id="petal-field" class="petal-field" aria-hidden="true"></div>
+  </section>
+  <main id="game-shell" class="game-shell" aria-hidden="true" hidden>
+    <header class="topbar">
+      <div class="brand"><span class="brand-star">✦</span><div class="brand-copy"><img class="brand-title-logo" src="封面/标题.png?v=20261202-1" alt="奇迹珍珍" /><small>JIN'S DRESSING ROOM</small></div></div>
+      <div class="top-actions"><button id="reset-look" class="icon-btn" title="恢复初始造型" aria-label="恢复初始造型">↺</button><button id="music-toggle" class="icon-btn" title="背景音乐" aria-label="播放背景音乐">♪</button></div>
+    </header>
+    <section class="game-layout">
+      <aside class="wardrobe" aria-label="换装衣橱">
+        <div class="wardrobe-title"><div><span>MY CLOSET</span><h1>今日衣橱</h1></div></div>
+        <div class="stage-note wardrobe-note"><span>✦</span> 点击衣橱服装，为珍珍挑选今天的OOTD吧！</div>
+        <nav id="category-tabs" class="category-tabs" aria-label="素材分类"></nav>
+        <div id="item-grid" class="item-grid" aria-live="polite"></div>
+        <div id="pager" class="pager" hidden><button id="previous-page" aria-label="上一页">‹</button><span id="page-status"></span><button id="next-page" aria-label="下一页">›</button></div>
+      </aside>
+      <section class="dress-stage" aria-label="穿搭预览">
+        <div id="canvas" class="canvas">
+          <div id="layer-stack" class="layer-stack"></div>
+          <button id="character-voice" class="character-voice-hitbox" type="button" aria-label="点击珍珍播放语音"></button>
+          <div class="canvas-label">MIRACLE<br /><b>JIN</b></div>
+          <div id="bottom-hint" class="bottom-hint" role="status" aria-live="polite" hidden></div>
+        </div>
+        <div id="match-hint" class="match-hint" role="status" aria-live="polite" hidden></div>
+        <button id="finish-look" class="finish-btn">完成今日造型</button>
+      </section>
+    </section>
+  </main>
+  <section id="decorate-screen" class="decorate-screen" aria-hidden="true" hidden>
+    <header class="topbar decorate-topbar">
+      <div class="brand"><span class="brand-star">♡</span><div><strong>装饰今日造型</strong><small>DECORATE TODAY'S LOOK</small></div></div>
+      <button id="back-to-game" class="decorate-back" type="button">返回换装</button>
+    </header>
+    <div class="decorate-layout">
+      <aside class="sticker-closet" aria-label="贴纸合集">
+        <span class="decorate-kicker">STICKER COLLECTION</span>
+        <h1>装饰贴纸</h1>
+        <div id="sticker-tray" class="sticker-tray"></div>
+        <div class="sticker-tools" aria-label="贴纸调整工具">
+          <button type="button" data-sticker-action="grow" title="放大所选贴纸" aria-label="放大所选贴纸">＋</button>
+          <button type="button" data-sticker-action="shrink" title="缩小所选贴纸" aria-label="缩小所选贴纸">－</button>
+          <button type="button" data-sticker-action="rotate-right" title="顺时针旋转所选贴纸" aria-label="顺时针旋转所选贴纸">↻</button>
+          <button type="button" data-sticker-action="rotate-left" title="逆时针旋转所选贴纸" aria-label="逆时针旋转所选贴纸">↺</button>
+          <button class="delete-sticker" type="button" data-sticker-action="delete" title="删除所选贴纸" aria-label="删除所选贴纸"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8v10m4-10v10m4-10v10M5 5h14m-9-2h4l1 2H9l1-2Zm-3 2 1 16h8l1-16" /></svg></button>
+        </div>
+      </aside>
+      <section class="finished-look-area" aria-label="成品卡片">
+        <p class="decorate-tip">使用贴纸来咕一下今天的造型吧！</p>
+        <div id="finished-card" class="finished-card">
+          <div id="finished-layer-stack" class="finished-layer-stack"></div>
+          <div id="placed-stickers" class="placed-stickers"></div>
+          <div class="finished-card-label">MIRACLE<br /><b>JIN</b></div>
+        </div>
+        <button id="save-to-album" class="save-to-album" type="button">保存到相册</button>
+      </section>
+    </div>
+  </section>
+  <dialog id="match-dialog" class="game-dialog"><button class="dialog-close" data-close-dialog aria-label="关闭">×</button><span class="modal-sparkle">✦</span><p class="modal-kicker">LOOK COMPLETE</p><h2 id="match-title">你配成了一套造型！</h2><p id="match-copy"></p><div id="media-links" class="media-links" aria-label="对应舞台链接"></div><p id="media-notes" class="media-notes" hidden>Ytb需要魔法访问哦~<br />部分链接内含队友画面，如介意请自行跳转~</p><button class="dialog-secondary" data-close-dialog>继续换装</button></dialog>
+  <dialog id="egg-dialog" class="game-dialog egg-dialog"><button class="dialog-close" data-close-dialog aria-label="关闭">×</button><span class="modal-sparkle">🔒</span><p class="modal-kicker">SECRET LOOK</p><h2>你发现了彩蛋内容！</h2><p>如果你能正确回答这个问题，就可以解锁彩蛋装扮！</p><p id="egg-question" class="egg-question"></p><div id="egg-options" class="egg-options" role="group" aria-label="答案选项"></div><button id="unlock-egg" class="dialog-primary">确认答案</button><p id="egg-feedback" class="feedback"></p></dialog>
+  <dialog id="finish-dialog" class="game-dialog"><button class="dialog-close" data-close-dialog aria-label="关闭">×</button><span class="modal-sparkle">♡</span><p class="modal-kicker">TODAY'S LOOK</p><h2>今日造型已完成</h2><p>分享卡与贴纸装饰页会在下一轮主页面确认后继续接入。</p><button class="dialog-primary" data-close-dialog>好的</button></dialog>
+  <dialog id="save-dialog" class="game-dialog save-dialog"><button class="dialog-close" data-close-dialog aria-label="关闭">×</button><span class="modal-sparkle">♡</span><p class="modal-kicker">SAVE TODAY'S LOOK</p><h2>图片已经生成</h2><img id="save-preview" class="save-preview" alt="今日造型保存预览" /><a id="confirm-download" class="dialog-primary" href="#" download>下载 PNG 到本地</a><p class="save-help">电脑端请点击上方按钮并查看“下载”文件夹。<br />手机端也可以长按预览图选择“存储图像”。</p></dialog>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js?v=20261202-25"></script>
+</body>
+</html>
