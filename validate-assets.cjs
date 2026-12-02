@@ -78,8 +78,8 @@ if (bottoms.length !== 21 || bottoms.some((item) => item.key === 'hp') ||
 }
 const eggMaterials = [
   ['top','hp','hp'],
-  ['accessory','manservant','manservant'], ['top','manservant','manservant'], ['bottom','manservant','manservant'],
-  ['accessory','rabbit','rabbit'], ['top','rabbit','rabbit'], ['bottom','rabbit','rabbit']
+  ['head','manservant','manservant'], ['top','manservant','manservant'], ['bottom','manservant','manservant'],
+  ['head','rabbit','rabbit'], ['top','rabbit','rabbit'], ['bottom','rabbit','rabbit']
 ];
 for (const [category, key, egg] of eggMaterials) {
   const item = context.__catalog[category].items.find((entry) => entry.key === key);

@@ -54,11 +54,33 @@ const catalog = {
 const outfitRows = [['dsylm','A_dsylm','AA_dsylm'],['festa','B_festa','BB_festa'],['hp','C_hps','CC_hps'],['winter','D_冬日','DD_冬日'],['unicorn','E_独角兽','EE_独角兽'],['childhood','F_儿童节','FF_儿童节'],['navy','G_海军','GG_海军'],['hanbok','H_韩服','HH_韩服'],['butterfly','I_蝴蝶','II_蝴蝶'],['tuna','J_金枪鱼','JJ_金枪鱼'],['manservant','K_男仆','KK_男仆'],['cowboy','L_牛仔','LL_牛仔'],['runwild','M_跑野粉帽','MM_跑野粉帽'],['runjin','N_跑珍','NN_跑珍'],['apple','O_苹果头','OO_苹果头'],['snake','P_蛇西装','PP_蛇西装'],['childsuit','Q_童年西装','QQ_童年西装'],['graffiti','R_涂鸦','RR_涂鸦'],['rabbit','S_兔男郎','SS_兔男郎'],['doctor','T_医生','TT_医生'],['hug','V_拥抱','VV_拥抱'],['astronaut','W_宇航员','WW_宇航员']];
 catalog.top.items = outfitRows.map(([key, actual, preview]) => ({ key, name: preview.slice(3).replace('sylm','DSYLM'), preview: WINDOW_PATH + `e_上衣橱窗/${outfitFile(preview, 'top')}`, ...play(`6_上衣/${outfitFile(actual, 'top')}`), set: key, egg: ['hp','manservant','rabbit'].includes(key) ? key : null, aboveHair: key === 'unicorn', extra: key === 'hp' ? [PATH + '9_后层/C1_hp后内布.png'] : key === 'unicorn' ? [PATH + '9_后层/E1_独角兽后紫布.png'] : key === 'childhood' ? [PATH + '4_中层/F_儿童节领带.png'] : key === 'doctor' ? [PATH + '9_后层/T1_医生s后.png'] : [] }));
 catalog.bottom.items = outfitRows.filter(([key]) => key !== 'hp').map(([key, actual, preview]) => ({ key, name: preview.slice(3).replace('sylm','DSYLM'), preview: WINDOW_PATH + `f_下装橱窗/${outfitFile(preview, 'bottom')}`, ...play(`7_下装/${outfitFile(actual, 'bottom')}`), set: key, egg: ['manservant','rabbit'].includes(key) ? key : null, front: ['childhood','tuna','hanbok'].includes(key) }));
+const eggHeadwear = [
+  { key:'manservant', name:'男仆头饰', preview:WINDOW_PATH+'a_头饰橱窗/KK_男仆.png', ...play('1_头饰/K_男仆.png'), set:'manservant', egg:'manservant' },
+  { key:'rabbit', name:'兔男郎头饰', preview:WINDOW_PATH+'a_头饰橱窗/SS_兔男郎.png', ...play('1_头饰/S_兔男郎.png'), set:'rabbit', egg:'rabbit' }
+];
+catalog.accessory.items = catalog.accessory.items.filter((item)=>!['manservant','rabbit'].includes(item.key));
+catalog.head.items.push(...eggHeadwear);
+const addedTopLayers = { winter: '4_中层/D_冬日围巾.png', hanbok: '4_中层/Hh_韩服s.png' };
+Object.entries(addedTopLayers).forEach(([key,path]) => { const item=catalog.top.items.find((entry)=>entry.key===key); item.extra=[...(item.extra||[]),PATH+path]; });
+const renamedLooks = { snake: '18MGA', doctor: 'dope' };
+Object.entries(renamedLooks).forEach(([key,name]) => { catalog.top.items.find((item)=>item.key===key).name=name; catalog.bottom.items.find((item)=>item.key===key).name=name; });
+const shuffledItems = (items) => {
+  const result=[...items];
+  for(let index=result.length-1;index>0;index--){const swapIndex=Math.floor(Math.random()*(index+1));[result[index],result[swapIndex]]=[result[swapIndex],result[index]];}
+  return result;
+};
+catalog.top.items=shuffledItems(catalog.top.items);
+catalog.bottom.items=shuffledItems(catalog.bottom.items);
 Object.values(catalog).forEach((group) => { group.index = byKey(group.items); });
 
 const sets = [
   ['dsylm','DSYLM',{hair:'side',top:'dsylm',bottom:'dsylm'}],['festa','Festa',{hair:'smallcurl',top:'festa',bottom:'festa'}],['hp','HP',{top:'hp',bottom:'doctor'}],['winter','冬日',{hair:'center',top:'winter',bottom:'winter'}],['unicorn','独角兽',{hair:'purple',top:'unicorn',bottom:'unicorn'}],['childhood','儿童节',{hair:'straight',head:'childhood',top:'childhood',bottom:'childhood'}],['navy','海军',{hair:'slick',head:'navy',top:'navy',bottom:'navy'}],['hanbok','韩服',{hair:'straight',head:'hanbok',top:'hanbok',bottom:'hanbok'}],['butterfly','蝴蝶',{hair:['straight','slick'],top:'butterfly',bottom:'butterfly'},{hair:'h'}],['tuna','金枪鱼',{hair:'smallcurl',top:'tuna',bottom:'tuna'}],['manservant','男仆',{accessory:'manservant',top:'manservant',bottom:'manservant'}],['cowboy','牛仔',{hair:'bracket',head:'cowboy',top:'cowboy',bottom:'cowboy'}],['runwild','跑野',{hair:'straight',head:'runwild',top:'runwild',bottom:'runwild'}],['runjin','跑珍',{top:'runjin',bottom:'runjin'}],['apple','苹果头',{hair:'apple',top:'apple',bottom:'apple'}],['snake','蛇西装',{hair:'dope',top:'snake',bottom:'snake'}],['childsuit','童年西装',{hair:'short',top:'childsuit',bottom:'childsuit'}],['graffiti','涂鸦',{hair:'headband',top:'graffiti',bottom:'graffiti'}],['rabbit','兔男郎',{accessory:'rabbit',top:'rabbit',bottom:'rabbit'}],['doctor','医生',{hair:'dope',top:'doctor',bottom:'doctor'}],['hug','拥抱',{hair:'short',top:'hug',bottom:'hug'}],['astronaut','宇航员',{hair:'smallcurl',head:'astronaut',top:'astronaut',bottom:'astronaut'}]
 ].map(([key,name,needs,colors={}]) => ({key,name,needs,colors}));
+Object.assign(sets.find((set)=>set.key==='snake'),{name:'18MGA'});
+Object.assign(sets.find((set)=>set.key==='doctor'),{name:'dope'});
+Object.assign(sets.find((set)=>set.key==='astronaut').needs,{hair:'bigcurl'});
+sets.find((set)=>set.key==='astronaut').colors.hair='z';
+['manservant','rabbit'].forEach((key)=>{const set=sets.find((entry)=>entry.key===key);delete set.needs.accessory;set.needs.head=key;});
 const setLinks = {
   runjin: [
     { platform:'Ytb', url:'https://www.youtube.com/watch?v=vE2SuB_8z00&list=RDvE2SuB_8z00&start_radio=1' },
@@ -167,7 +189,11 @@ const bottomHints = {
 const state = { category:'head', page:0, head:null, accessory:[], accessoryColors:{}, hair:'side', hairColor:'h', face:'formula', faceColor:'h', top:null, bottom:null, unlocked:new Set(), lastMatch:null, activeEgg:null, eggAnswer:null };
 const pageSize = 6; const $ = (id) => document.getElementById(id);
 const faceSfx = { smug:'sfx-handsome', angry:'sfx-handsome', naughty:'sfx-handsome', formula:'sfx-pretty', closed:'sfx-pretty', shy:'sfx-pretty', smile:'sfx-hum' };
-const stickerFiles = ['2200226a767163b6a49f49a3fc7c61c8.png','2496.png','320a9179a3416fe532a18621a01cc233.png','54bad791eea56615ec69e7a6c7f1e04e.png','59167d03c5f53f55ad75a5d15f89b21c.png','5cc07f9a9951850fbe8259338f9559ae.png','69be10a212abcbfcc2afcbc637b2c835.png','820c5f83abf70f9dc2b9eac4b4fb4c52.png','880313e0c7e8bd3c4aaa262eeb441b00.png','8b9142b10c21f08ba52fde4899499110.png','a172caf9a9cf770be22177cb3cd32eec.png','a535075e37f930dc6aa6be630adfa1e9.png'];
+const stickerFiles = [
+  ...['rj.png','rj开心.png','rj笑.png','rj星星眼.png','wooteo.png','爱心.png',
+    '补丁.png','哈哈.png','花.png','沮丧.png','开心.png','乐符.png',
+    '闪光.png','生气.png','问号.png','星星.png'].map(file => '主要贴纸/' + file),
+  '2200226a767163b6a49f49a3fc7c61c8.png','2496.png','320a9179a3416fe532a18621a01cc233.png','54bad791eea56615ec69e7a6c7f1e04e.png','59167d03c5f53f55ad75a5d15f89b21c.png','5cc07f9a9951850fbe8259338f9559ae.png','69be10a212abcbfcc2afcbc637b2c835.png','820c5f83abf70f9dc2b9eac4b4fb4c52.png','880313e0c7e8bd3c4aaa262eeb441b00.png','8b9142b10c21f08ba52fde4899499110.png','a172caf9a9cf770be22177cb3cd32eec.png','a535075e37f930dc6aa6be630adfa1e9.png'];
 let selectedSticker = null;
 let savePreviewUrl = null;
 function playSfx(id){const audio=$(id);if(!audio)return;audio.currentTime=0;audio.play().catch(()=>{});}

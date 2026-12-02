@@ -461,7 +461,10 @@ body.cover-active {
 }
 
 .sticker-closet {
+  display: flex;
+  flex-direction: column;
   height: 575px;
+  min-height: 0;
   padding: 22px;
   border: 3px solid #614b45;
   border-radius: 30px;
@@ -474,10 +477,13 @@ body.cover-active {
 
 .sticker-tray {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
-  max-height: 410px;
-  overflow: auto;
+  flex: 1;
+  min-height: 0;
+  align-content: start;
+  overflow-y: auto;
+  overflow-x: hidden;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
   padding: 2px 4px 8px 2px;
 }
 
@@ -485,16 +491,17 @@ body.cover-active {
   display: grid;
   place-items: center;
   aspect-ratio: 1;
-  padding: 8px;
+  min-width: 0;
+  padding: 6.4px;
   border: 2px solid #e2c5b6;
   border-radius: 17px;
   background: #fff8dd;
   cursor: pointer;
 }
 
-.sticker-tray img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.sticker-tray img { width: 80%; height: 80%; min-width: 0; min-height: 0; object-fit: contain; }
 
-.sticker-tools { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 9px; margin-top: 16px; }
+.sticker-tools { flex-shrink: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 9px; margin-top: 16px; }
 .sticker-tools button {
   display: grid;
   place-items: center;
@@ -577,11 +584,19 @@ body.cover-active {
   .decorate-layout { grid-template-columns: 1fr; }
   .finished-look-area { order: -1; }
   .finished-card { width: min(100%, 360px); }
-  .sticker-closet { width: min(100%, 560px); height: auto; margin: auto; }
+  .sticker-closet { width: min(100%, 560px); height: 575px; margin: auto; }
 }
 
 @media (max-width: 520px) {
   .game-shell .topbar { height: 76px; }
   .brand-title-logo { width: 74px; }
   .brand-copy small { font-size: 9px; letter-spacing: .5px; }
+}
+
+@media (min-width: 761px) {
+  .sticker-closet {
+    align-self: stretch;
+    height: auto;
+    contain: size;
+  }
 }
