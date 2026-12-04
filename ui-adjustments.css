@@ -7,23 +7,37 @@
   padding-block: 6px;
 }
 
-.brand-copy {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
+.game-shell {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
 }
 
-.brand-title-logo {
-  display: block;
-  width: 90px;
+.game-shell > .topbar,
+.game-shell > .game-layout {
+  position: relative;
+  z-index: 1;
+}
+
+.game-watermark {
+  position: fixed;
+  right: clamp(24px, 4.5vw, 76px);
+  bottom: clamp(20px, 4vh, 48px);
+  z-index: 0;
+  width: clamp(190px, 20vw, 340px);
   height: auto;
-  margin-bottom: -2px;
-  object-fit: contain;
+  opacity: .9;
+  filter: saturate(1.3) contrast(1.1);
+  pointer-events: none;
+  user-select: none;
 }
 
-.brand-copy small {
-  margin-left: 2px;
+.brand-main-logo {
+  display: block;
+  width: clamp(156px, 17vw, 230px);
+  max-height: 70px;
+  object-fit: contain;
+  object-position: left center;
 }
 
 .category-tabs {
@@ -136,6 +150,13 @@
   .wardrobe-note {
     font-size: 14px;
   }
+
+  .game-watermark {
+    right: 14px;
+    bottom: 16px;
+    width: clamp(140px, 32vw, 215px);
+    opacity: .9;
+  }
 }
 
 .item-grid[data-category="head"] .item-main img,
@@ -200,19 +221,6 @@ body.cover-active {
   width: 100%;
   height: 100%;
   object-fit: cover;
-}
-
-.cover-title {
-  position: absolute;
-  left: 74%;
-  top: 28%;
-  z-index: 2;
-  width: clamp(330px, 30vw, 585px);
-  max-width: 42vw;
-  height: auto;
-  transform: translate(-50%, -50%);
-  filter: drop-shadow(0 8px 12px rgba(216, 102, 138, .14));
-  pointer-events: none;
 }
 
 .cover-bubble {
@@ -293,28 +301,22 @@ body.cover-active {
 @media (orientation: portrait) {
   .cover-artboard {
     inset: auto;
-    left: 46%;
+    left: 50%;
     top: 42%;
-    width: 135vw;
+    width: 100vw;
+    max-width: 100%;
     aspect-ratio: 4664 / 2631;
     transform: translate(-50%, -50%);
   }
 
   .cover-background {
-    object-fit: fill;
+    object-fit: contain;
   }
 
   .cover-bubble {
     left: 50%;
     top: 21.5%;
     width: 13%;
-  }
-
-  .cover-title {
-    left: 74%;
-    top: 28%;
-    width: 37.5%;
-    max-width: none;
   }
 
   .cover-start {
@@ -333,10 +335,6 @@ body.cover-active {
     width: 14.4%;
   }
 
-  .cover-title {
-    top: 27%;
-    width: 40.5%;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -617,8 +615,8 @@ body.cover-active {
 
 @media (max-width: 520px) {
   .game-shell .topbar { height: 76px; }
-  .brand-title-logo { width: 74px; }
-  .brand-copy small { font-size: 9px; letter-spacing: .5px; }
+  .brand-main-logo { width: 142px; max-height: 58px; }
+  .game-watermark { width: min(42vw, 170px); }
 }
 
 @media (min-width: 761px) {
